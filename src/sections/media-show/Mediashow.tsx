@@ -18,7 +18,7 @@ export default function Mediashow() {
                             Zoznam podcastov a rozhovorov v ktorých som sa objavila a rozoberala svoju prácu, skúsenosti aj vízie Voľných klrídel
                             </Text>
                             <Stack direction="row" className={styles.YTtrack}>
-                                <YoutubeCard />
+                                <YouTubeCard />
                             </Stack>
                         </Stack>
 
