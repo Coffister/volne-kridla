@@ -1,0 +1,17 @@
+.section {
+    /* the Section primitive forces min-height: 100dvh + center alignment,
+       which leaves large empty gaps around short content — collapse it so
+       the section is exactly as tall as the card + heading */
+    min-height: auto;
+    height: fit-content;
+    padding-block: var(--spacing-2xl);
+}
+
+.card {
+    display: flex;
+    flex-direction: row-reverse;
+    gap: 16px;
+
+    background: var(--color-surface-primary);
+    padding: 16px;
+}
