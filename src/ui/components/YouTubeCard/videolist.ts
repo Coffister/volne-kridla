@@ -6,6 +6,6 @@ export type VideoEntry = {
 };
 
 export const videoList: VideoEntry[] = [
-  { url: "https://www.youtube.com/watch?v=dQw4w9WgXcQ", duration: "3:33" },
-  { url: "https://youtu.be/9bZkp7q19f0" },
+  { url: "https://www.youtube.com/watch?v=vR2xQskDC2c", duration: "36:32" },
+  { url: "https://www.youtube.com/watch?v=KF6aGJY6bM0", duration: "07:48" },
 ];
