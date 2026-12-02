@@ -19,7 +19,7 @@ function thumbnailCandidates(videoId: string, frame: 0 | 1 | 2 | 3): string[] {
   return [`${base}/sd${frame}.jpg`, `${base}/hq${frame}.jpg`, `${base}/hqdefault.jpg`];
 }
 
-export default function YouTubeCard({ url, duration, frame = 2, className }: YouTubeCardProps) {
+export default function YouTubeCard({ url, duration, frame = 2, image, className }: YouTubeCardProps) {
   const [meta, setMeta] = useState<YouTubeMeta | null>(null);
   const [thumbStep, setThumbStep] = useState(0);
   const videoId = getVideoId(url);
@@ -38,7 +38,7 @@ export default function YouTubeCard({ url, duration, frame = 2, className }: You
 
   if (!videoId) return null;
 
-  const thumbnails = thumbnailCandidates(videoId, frame);
+  const thumbnails = image ? [image] : thumbnailCandidates(videoId, frame);
 
   return (
     <a

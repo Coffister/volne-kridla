@@ -9,6 +9,8 @@ export type VideoEntry = {
    * from the video at 25% / 50% / 75%. Default is 2.
    */
   frame?: 0 | 1 | 2 | 3;
+  /** Your own 16:9 picture (imported asset or /public path). Wins over `frame`. */
+  image?: string;
 };
 
 export const videoList: VideoEntry[] = [
