@@ -1,6 +1,6 @@
-import { Box, Container, Text, Section, Squircle, Image, Stack } from "@/ui/primitives";
+import { Box, Container, Text, Section, Squircle, Stack } from "@/ui/primitives";
 
-import YoutubeCard from "@/ui/components";
+import YouTubeCard from "@/ui/components/YouTubeCard";
 
 import styles from "./Mediashow.module.css";
 
