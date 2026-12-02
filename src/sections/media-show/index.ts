@@ -1,1 +1,1 @@
-export { default } from "@/sections/media-show/MediaShow";
+export { default } from "@/sections/media-show/Mediashow";
