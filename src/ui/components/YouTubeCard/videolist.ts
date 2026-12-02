@@ -3,6 +3,12 @@ type Duration = `${number}:${number}` | `${number}:${number}:${number}`;
 export type VideoEntry = {
   url: string;
   duration?: Duration; // "36:33" or "1:02:15"
+  /**
+   * Which picture to show:
+   * 0 = the thumbnail the uploader chose, 1/2/3 = an automatic frame taken
+   * from the video at 25% / 50% / 75%. Default is 2.
+   */
+  frame?: 0 | 1 | 2 | 3;
 };
 
 export const videoList: VideoEntry[] = [

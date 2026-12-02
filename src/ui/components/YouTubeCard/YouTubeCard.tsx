@@ -11,8 +11,17 @@ import styles from "./YouTubeCard.module.css";
 
 type YouTubeCardProps = VideoEntry & { className?: string };
 
-export default function YouTubeCard({ url, duration, className }: YouTubeCardProps) {
+// Tried in order; the first one that loads wins. Frames 1-3 come in 4:3 with
+// black bars — the Image primitive's 16/9 + object-fit: cover crops them off.
+function thumbnailCandidates(videoId: string, frame: 0 | 1 | 2 | 3): string[] {
+  const base = `https://img.youtube.com/vi/${videoId}`;
+  if (frame === 0) return [`${base}/maxresdefault.jpg`, `${base}/hqdefault.jpg`];
+  return [`${base}/sd${frame}.jpg`, `${base}/hq${frame}.jpg`, `${base}/hqdefault.jpg`];
+}
+
+export default function YouTubeCard({ url, duration, frame = 2, className }: YouTubeCardProps) {
   const [meta, setMeta] = useState<YouTubeMeta | null>(null);
+  const [thumbStep, setThumbStep] = useState(0);
   const videoId = getVideoId(url);
 
   useEffect(() => {
@@ -29,11 +38,14 @@ export default function YouTubeCard({ url, duration, className }: YouTubeCardPro
 
   if (!videoId) return null;
 
+  const thumbnails = thumbnailCandidates(videoId, frame);
+
   return (
     <a
       href={`https://www.youtube.com/watch?v=${videoId}`}
       target="_blank"
       rel="noopener noreferrer"
+      title={meta?.title}
       className={`${styles.link} ${className ?? ""}`}
     >
       <div className={styles.badge}>{meta?.channel && <Badge>{meta.channel}</Badge>}</div>
@@ -46,9 +58,10 @@ export default function YouTubeCard({ url, duration, className }: YouTubeCardPro
       >
         <Box className={styles.media}>
           <Image
-            src={`https://img.youtube.com/vi/${videoId}/hqdefault.jpg`}
+            src={thumbnails[Math.min(thumbStep, thumbnails.length - 1)]}
             alt=""
             ratio="16 / 9"
+            onError={() => setThumbStep((i) => i + 1)}
           />
           <span className={styles.play} aria-hidden="true">
             <Play size={32} weight="fill" />
@@ -63,7 +76,7 @@ export default function YouTubeCard({ url, duration, className }: YouTubeCardPro
         </Box>
 
         <Box className={styles.body}>
-          <Text as="h3" variant="cardTitle">
+          <Text as="h3" variant="cardTitle" className={styles.title}>
             {meta?.title ?? "Video na YouTube"}
           </Text>
         </Box>
