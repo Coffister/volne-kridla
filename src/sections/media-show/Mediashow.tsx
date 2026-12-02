@@ -1,6 +1,6 @@
 import { Box, Container, Text, Section, Squircle, Stack } from "@/ui/primitives";
 
-import YouTubeCard from "@/ui/components/YouTubeCard";
+import YouTubeCard, { videoList } from "@/ui/components/YouTubeCard";
 
 import styles from "./Mediashow.module.css";
 
@@ -10,21 +10,20 @@ export default function Mediashow() {
             <Container>
                 <Squircle radius="2xl" className={styles.card} reveal="up">
                     <Box className={styles.cardHeader}>
-                        <Stack direction="row" >
-                            <Text as="h1" variant="sectionTitle">
-                                Ešte viac informácii a príbehov v podcastoch a rozohovorch
+                        <Stack direction="column" gap="sm">
+                            <Text as="h2" variant="sectionTitle">
+                                Ešte viac informácií a príbehov v podcastoch a rozhovoroch
                             </Text>
                             <Text as="p" variant="body">
-                            Zoznam podcastov a rozhovorov v ktorých som sa objavila a rozoberala svoju prácu, skúsenosti aj vízie Voľných klrídel
+                                Zoznam podcastov a rozhovorov, v ktorých som sa objavila a rozoberala svoju prácu, skúsenosti aj vízie Voľných krídel.
                             </Text>
-                            <Stack direction="row" className={styles.YTtrack}>
-                                <YouTubeCard />
-                            </Stack>
                         </Stack>
-
                     </Box>
-                    <Box className={styles.mediaSlider}>
-                        
+
+                    <Box className={styles.YTtrack}>
+                        {videoList.map((video) => (
+                            <YouTubeCard key={video.url} {...video} />
+                        ))}
                     </Box>
                 </Squircle>
             </Container>
