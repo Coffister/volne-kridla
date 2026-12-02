@@ -15,3 +15,33 @@
     background: var(--color-surface-primary);
     padding: 24px;
 }
+
+/* header sits on the right (row-reverse); it keeps a fixed share of the card,
+   the cards take the rest. min-width: 0 is what stops a long title from
+   making the track wider than the card. */
+.cardHeader {
+    flex: 0 0 min(34%, 380px);
+    min-width: 0;
+}
+
+.YTtrack {
+    flex: 1 1 0;
+    min-width: 0;
+
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+    align-content: start;
+    /* the channel badge hangs ~60px over the card below it, so rows need room */
+    gap: var(--spacing-2xl) var(--spacing-lg);
+    padding-top: var(--spacing-sm);
+}
+
+@media (max-width: 900px) {
+    .card {
+        flex-direction: column; /* header first, then the cards */
+    }
+
+    .cardHeader {
+        flex-basis: auto;
+    }
+}

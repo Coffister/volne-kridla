@@ -43,6 +43,10 @@
 
 .media img {
   border-radius: var(--radius-md, 24px);
+  /* don't depend on the Image primitive's height: 100%: pin the box to 16:9 so
+     object-fit: cover always crops the black bars off the 4:3 frames */
+  height: auto;
+  aspect-ratio: 16 / 9;
 }
 
 .play {
