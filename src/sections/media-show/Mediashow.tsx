@@ -12,7 +12,7 @@ export default function Mediashow() {
                     <Stack
                         direction="row"
                         justify="space-between"
-                        align="flex-end"
+                        align="flex-start"
                         gap="lg"
                         wrap="wrap"
                         className={styles.cardHeader}
@@ -20,7 +20,7 @@ export default function Mediashow() {
                         <Text as="h2" variant="sectionTitle" className={styles.title}>
                             Ešte viac informácií a príbehov v podcastoch a rozhovoroch
                         </Text>
-                        <Text as="p" variant="body" className={styles.lead}>
+                        <Text as="p" variant="caption" className={styles.lead}>
                             Zoznam podcastov a rozhovorov, v ktorých som sa objavila a rozoberala svoju prácu, skúsenosti aj vízie Voľných krídel.
                         </Text>
                     </Stack>

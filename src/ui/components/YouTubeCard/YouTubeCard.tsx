@@ -48,7 +48,9 @@ export default function YouTubeCard({ url, duration, frame = 2, image, className
       title={meta?.title}
       className={`${styles.link} ${className ?? ""}`}
     >
-      <div className={styles.badge}>{meta?.channel && <Badge>{meta.channel}</Badge>}</div>
+      <div className={styles.badge}>
+        {meta?.channel && <Badge size="sm">{meta.channel}</Badge>}
+      </div>
 
       <Squircle
         radius="lg"
@@ -57,26 +59,34 @@ export default function YouTubeCard({ url, duration, frame = 2, image, className
         className={styles.card}
       >
         <Box className={styles.media}>
-          <Image
-            src={thumbnails[Math.min(thumbStep, thumbnails.length - 1)]}
-            alt=""
-            ratio="16 / 9"
-            onError={() => setThumbStep((i) => i + 1)}
-          />
-          <span className={styles.play} aria-hidden="true">
-            <Play size={32} weight="fill" />
-          </span>
-          {duration && (
-            <span className={styles.duration}>
-              <Text as="span" variant="caption" weight="extrabold">
-                {duration}
-              </Text>
+          <Box className={styles.thumb}>
+            <Squircle radius="sm">
+              <Image
+                src={thumbnails[Math.min(thumbStep, thumbnails.length - 1)]}
+                alt=""
+                ratio="16 / 9"
+                onError={() => setThumbStep((i) => i + 1)}
+              />
+            </Squircle>
+
+            <span className={styles.play} aria-hidden="true">
+              <Play size={28} weight="fill" />
             </span>
-          )}
+
+            {duration && (
+              <Box className={styles.duration}>
+                <Squircle radius="xs" className={styles.durationPill}>
+                  <Text as="span" variant="caption" weight="semibold" className={styles.durationText}>
+                    {duration}
+                  </Text>
+                </Squircle>
+              </Box>
+            )}
+          </Box>
         </Box>
 
         <Box className={styles.body}>
-          <Text as="h3" variant="cardTitle" className={styles.title}>
+          <Text as="h3" variant="cardTitle" weight="semibold" className={styles.title}>
             {meta?.title ?? "Video na YouTube"}
           </Text>
         </Box>

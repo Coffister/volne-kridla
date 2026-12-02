@@ -5,19 +5,17 @@
   text-decoration: none;
 }
 
-/* Badge hangs ~60px below its own box and ~20px above it (see Badge.module.css),
-   so it sits over the card's top-left corner without extra positioning. */
+/* Fixed-height strip above the card. The small Badge (margin-top -14px) sticks
+   out above it and hangs ~10px over the card's top border, so nothing shifts
+   when the channel name arrives late. */
 .badge {
   position: relative;
   z-index: 2;
   display: flex;
-  justify-content: flex-start;
-  /* Badge has negative margins (-20px top, -60px bottom). With the default
-     align-items: stretch the flex container's min-height + those margins
-     stretched the badge to ~120px tall. */
   align-items: flex-start;
+  justify-content: flex-start;
+  height: 14px;
   padding-left: var(--spacing-md);
-  min-height: 40px; /* keeps the layout stable until the channel name arrives */
 }
 
 .card {
@@ -36,15 +34,17 @@
   outline-offset: 6px;
 }
 
+/* thin frame so the picture gets most of the card */
 .media {
-  position: relative;
-  padding: var(--spacing-sm) var(--spacing-sm) 0;
+  padding: 8px 8px 0;
 }
 
-.media img {
-  border-radius: var(--radius-md, 24px);
-  /* don't depend on the Image primitive's height: 100%: pin the box to 16:9 so
-     object-fit: cover always crops the black bars off the 4:3 frames */
+.thumb {
+  position: relative;
+}
+
+/* pin the box to 16:9 so object-fit: cover crops any black bars off the frame */
+.thumb img {
   height: auto;
   aspect-ratio: 16 / 9;
 }
@@ -56,27 +56,34 @@
   translate: -50% -50%;
   display: grid;
   place-items: center;
-  width: 72px;
-  height: 72px;
+  width: 60px;
+  height: 60px;
   border-radius: 50%;
   background: var(--color-accent-primary);
   color: var(--color-text-inverse);
-  border: 6px solid var(--color-border-primary);
+  border: 5px solid var(--color-border-primary);
 }
 
 .duration {
   position: absolute;
-  right: calc(var(--spacing-sm) + 12px);
-  bottom: 12px;
-  padding: 4px 12px;
-  border-radius: 999px;
+  right: 10px;
+  bottom: 10px;
+}
+
+.durationText {
+  /* Text applies its variant size inline, hence !important */
+  font-size: 12px !important;
+}
+
+.durationPill {
+  padding: 2px 10px;
   background: var(--color-accent-primary);
   color: var(--color-text-inverse);
 }
 
 .body {
   min-width: 0;
-  padding: var(--spacing-sm) var(--spacing-md) var(--spacing-md);
+  padding: 10px 16px 14px;
 }
 
 .title {
@@ -84,6 +91,8 @@
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
+  /* Text applies its variant size inline, hence !important */
+  font-size: clamp(16px, 1.3vw, 19px) !important;
   /* line-height is 1.1, so overflow: hidden would shave the carons on
      Č Š Ľ etc. — pad the box instead */
   padding-block: 0.15em;

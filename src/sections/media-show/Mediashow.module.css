@@ -8,12 +8,17 @@
 }
 
 .card {
+    /* the design's card is narrow: on wide screens a full-width card pushes
+       the title and paragraph to opposite edges */
+    max-width: 1040px;
+    margin-inline: auto;
+
     display: flex;
     flex-direction: column;
     gap: var(--spacing-2xl);
 
     background: var(--color-surface-primary);
-    padding: var(--spacing-xl);
+    padding: var(--spacing-3xl);
 }
 
 .cardHeader {
@@ -23,17 +28,16 @@
 /* Text applies its variant size inline, so overriding it needs !important
    (same trick as Fotogaleria.module.css) */
 .title {
-    flex: 1 1 360px;
-    max-width: 640px;
-    font-size: clamp(1.75rem, 3.6vw, 3rem) !important;
+    flex: 0 1 520px;
+    font-size: clamp(1.5rem, 2.8vw, 2.25rem) !important;
     color: var(--color-text-inverse);
     -webkit-text-fill-color: var(--color-text-inverse);
-    -webkit-text-stroke: clamp(5px, 1vw, 8px) var(--color-accent-secondary);
+    -webkit-text-stroke: clamp(4px, 0.8vw, 6px) var(--color-accent-secondary);
     paint-order: stroke fill;
 }
 
 .lead {
-    flex: 0 1 340px;
+    flex: 0 1 320px;
     text-align: right;
 }
 
@@ -64,7 +68,7 @@
 
 @media (max-width: 700px) {
     .card {
-        padding: var(--spacing-md);
+        padding: var(--spacing-lg) var(--spacing-md);
     }
 
     .lead {
