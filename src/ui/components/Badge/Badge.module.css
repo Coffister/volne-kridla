@@ -30,3 +30,16 @@
 .badgewrapper:hover {
     rotate: -1deg;
 }
+
+/* size="sm": compact pill for cards */
+.sm {
+    border-width: 4px;
+    border-radius: 14px;
+    box-shadow: 0px 4px 0px 0px var(--color-border-primary);
+    margin-top: -14px;
+    margin-bottom: 0;
+}
+
+.sm .badge {
+    padding: 2px var(--spacing-sm);
+}
