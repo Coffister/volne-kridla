@@ -7,6 +7,14 @@
     padding-block: var(--spacing-2xl);
 }
 
+.badgeRow {
+    display: flex;
+    justify-content: center;
+    position: relative;
+    z-index: 2;
+    height: 14px;
+}
+
 .card {
     /* the design's card is narrow: on wide screens a full-width card pushes
        the title and paragraph to opposite edges */
@@ -41,37 +49,32 @@
     text-align: right;
 }
 
-/* cards are at most 420px wide and centred, like the design */
-.YTtrack {
-    min-width: 0;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 420px));
-    justify-content: center;
-    /* the channel badge hangs ~60px over the card below it */
-    gap: var(--spacing-2xl) var(--spacing-3xl);
-}
-
-/* slight alternating tilt; straightens on hover */
-.YTtrack > a {
-    rotate: -2deg;
-    transition: rotate 400ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.YTtrack > a:nth-child(even) {
-    rotate: 2deg;
-}
-
-.YTtrack > a:hover,
-.YTtrack > a:focus-visible {
-    rotate: 0deg;
-}
-
-@media (max-width: 700px) {
+/* ---------- responsive ---------- */
+@media (max-width: 1080px) {
     .card {
-        padding: var(--spacing-lg) var(--spacing-md);
+        padding: var(--spacing-xl);
+    }
+}
+
+@media (max-width: 768px) {
+    .card {
+        /* VideoTrack reads this to bleed its slider through the card padding */
+        --card-pad-x: var(--spacing-md);
+        padding: var(--spacing-xl) var(--card-pad-x) var(--spacing-lg);
+        gap: var(--spacing-lg);
     }
 
+    /* a full-width flex-basis puts title and paragraph on their own lines */
+    .title,
     .lead {
-        text-align: left;
+        flex: 1 1 100%;
+        text-align: center;
+    }
+
+    /* mobile design: solid blue title, no outline */
+    .title {
+        color: var(--color-accent-secondary);
+        -webkit-text-fill-color: var(--color-accent-secondary);
+        -webkit-text-stroke: 0;
     }
 }

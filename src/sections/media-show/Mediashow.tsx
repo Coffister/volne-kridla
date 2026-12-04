@@ -1,6 +1,7 @@
-import { Box, Container, Text, Section, Squircle, Stack } from "@/ui/primitives";
+import { Container, Text, Section, Squircle, Stack } from "@/ui/primitives";
+import Badge from "@/ui/components/Badge";
 
-import YouTubeCard, { videoList } from "@/ui/components/YouTubeCard";
+import VideoTrack from "./VideoTrack";
 
 import styles from "./Mediashow.module.css";
 
@@ -8,6 +9,11 @@ export default function Mediashow() {
     return (
         <Section id="media-show" className={styles.section}>
             <Container>
+                {/* mobile/tablet only: hangs over the top edge of the card */}
+                <div className={styles.badgeRow}>
+                    <Badge size="sm">Podcasty a rozhovory</Badge>
+                </div>
+
                 <Squircle radius="2xl" className={styles.card} reveal="up">
                     <Stack
                         direction="row"
@@ -25,11 +31,7 @@ export default function Mediashow() {
                         </Text>
                     </Stack>
 
-                    <Box className={styles.YTtrack}>
-                        {videoList.map((video) => (
-                            <YouTubeCard key={video.url} {...video} />
-                        ))}
-                    </Box>
+                    <VideoTrack />
                 </Squircle>
             </Container>
         </Section>
