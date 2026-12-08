@@ -11,7 +11,7 @@ export default function Mediashow() {
             <Container>
                 {/* mobile/tablet only: hangs over the top edge of the card */}
                 <div className={styles.badgeRow}>
-                    <Badge size="sm">Podcasty a rozhovory</Badge>
+                    <Badge>Podcasty a rozhovory</Badge>
                 </div>
 
                 <Squircle radius="2xl" className={styles.card} reveal="up">
