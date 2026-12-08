@@ -60,7 +60,7 @@ export default function YouTubeCard({ url, duration, frame = 2, image, className
       >
         <Box className={styles.media}>
           <Box className={styles.thumb}>
-            <Squircle radius="sm">
+            <Squircle radius="md">
               <Image
                 src={thumbnails[Math.min(thumbStep, thumbnails.length - 1)]}
                 alt=""
