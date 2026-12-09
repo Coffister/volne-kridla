@@ -13,7 +13,7 @@ export default function OMneIntro() {
           {/* this page has no visible heading — a real h1 text node is still
               needed for SEO/accessibility as the page's main heading */}
           <Text as="h1" className="srOnly">
-            O mne — Franka
+            Ing. Franka Benediková — trénerka a poradkyňa pre správanie papagájov
           </Text>
           <Squircle radius="2xl" className={styles.carouselWrapper} reveal="up">
             <Carousel

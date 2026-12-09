@@ -32,9 +32,9 @@ export default function MainLayout({
                 className={styles.background}
             />
 
-            <main className={styles.content}>
+            <div className={styles.content}>
                 {children}
-            </main>
+            </div>
 
         </div>
     );

@@ -43,6 +43,7 @@ function resolveMeta({
     canonical: url,
     og: {
       "og:type": "website",
+      "og:locale": "sk_SK",
       "og:site_name": SITE_NAME,
       "og:title": fullTitle,
       "og:description": description,

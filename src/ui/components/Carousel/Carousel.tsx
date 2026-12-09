@@ -137,11 +137,12 @@ export default function Carousel({
             transition: isDragging || skipTransition ? "none" : undefined,
           }}
         >
-          {images.map((image) => (
+          {images.map((image, i) => (
             <img
               key={image.id}
               src={image.src}
               alt={image.alt}
+              fetchPriority={i === 0 ? "high" : "low"}
               className={styles.carouselSlide}
               draggable={false}
             />

@@ -40,7 +40,7 @@ export default function PageTransition() {
     key: location.pathname,
   }));
 
-  const containerRef = useRef<HTMLDivElement | null>(null);
+  const containerRef = useRef<HTMLElement | null>(null);
   // set by the exit effect, read (and cleared) by the entrance effect so a
   // skipped exit also skips the matching entrance fade
   const skipNextEnter = useRef(false);
@@ -159,12 +159,12 @@ export default function PageTransition() {
   }, [shown.key]);
 
   return (
-    <div
+    <main
       key={shown.key}
       ref={containerRef}
       style={{ willChange: "transform, opacity, filter" }}
     >
       {shown.node}
-    </div>
+    </main>
   );
 }

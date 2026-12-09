@@ -12,7 +12,9 @@ export default function FotogaleriaAlbum() {
     title: album ? `${album.title} — Fotogaléria` : "Fotogaléria",
     description:
       album?.description ||
-      "Fotografie zo spoločnej akcie voľného lietania s papagájmi a ich majiteľmi.",
+      (album
+        ? `${album.title} — fotografie zo spoločnej akcie voľného lietania s papagájmi a ich majiteľmi.`
+        : "Fotografie zo spoločnej akcie voľného lietania s papagájmi a ich majiteľmi."),
     path: `/fotogaleria/${slug ?? ""}`,
     image: album?.cover || undefined,
   });
