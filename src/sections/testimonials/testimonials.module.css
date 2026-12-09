@@ -147,11 +147,13 @@
     overflow: visible;
 }
 
-.inner p, .inner h2 {
+.inner p {
     color: var(--color-accent-secondary) !important;
 }
 
-.inner h2 {
+/* was an <h2> — headings are margin-reset globally, p isn't */
+.inner .clientName {
+    margin: 0;
     font-weight: bold !important;
 }
 

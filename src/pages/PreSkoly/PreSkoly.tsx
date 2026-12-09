@@ -7,9 +7,9 @@ import { useDocumentMeta } from "@/lib/useDocumentMeta";
 
 export default function PreSkoly() {
   useDocumentMeta({
-    title: "Prezentácie o papagájoch pre školy a organizácie",
+    title: "Prezentácie o papagájoch pre školy",
     description:
-      "Zážitkové a interaktívne prezentácie o papagájoch pre materské, základné a stredné školy, centrá voľného času, domovy seniorov a komunitné centrá. Program prispôsobíme veku aj publiku.",
+      "Zážitkové prezentácie o papagájoch pre materské, základné a stredné školy, centrá voľného času aj domovy seniorov. Program prispôsobíme veku publika.",
     path: "/pre-skoly",
   });
 

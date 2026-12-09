@@ -3,6 +3,7 @@ import { useEffect } from "react";
 const SITE_NAME = "Voľné krídla";
 const SITE_ORIGIN = "https://volnekridla.sk";
 const DEFAULT_IMAGE = `${SITE_ORIGIN}/og-image.jpg`;
+const DEFAULT_IMAGE_ALT = "Ing. Franka Benediková s arou vo voľnom lete";
 
 interface DocumentMetaOptions {
   title: string;
@@ -43,17 +44,22 @@ function resolveMeta({
     canonical: url,
     og: {
       "og:type": "website",
+      "og:locale": "sk_SK",
       "og:site_name": SITE_NAME,
       "og:title": fullTitle,
       "og:description": description,
       "og:url": url,
       "og:image": img,
+      "og:image:alt": image ? fullTitle : DEFAULT_IMAGE_ALT,
+      // only the default image has known dimensions; album covers vary
+      ...(image ? {} : { "og:image:width": "1200", "og:image:height": "630" }),
     },
     twitter: {
       "twitter:card": "summary_large_image",
       "twitter:title": fullTitle,
       "twitter:description": description,
       "twitter:image": img,
+      "twitter:image:alt": image ? fullTitle : DEFAULT_IMAGE_ALT,
     },
   };
 }

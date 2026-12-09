@@ -19,9 +19,12 @@ interface ReviewCardProps {
   testimonial: Testimonial;
   expanded: boolean;
   onToggle: () => void;
+  /** loop copy of a card already in the track — plain div, so crawlers see
+   * each review once as an <article> */
+  copy?: boolean;
 }
 
-export default function ReviewCard({ testimonial, expanded, onToggle }: ReviewCardProps) {
+export default function ReviewCard({ testimonial, expanded, onToggle, copy }: ReviewCardProps) {
   const rotate = useTilt();
   const cardRef = useRef<HTMLDivElement>(null);
   const [truncated, setTruncated] = useState(false);
@@ -48,6 +51,7 @@ export default function ReviewCard({ testimonial, expanded, onToggle }: ReviewCa
 
   return (
     <Box
+      as={copy ? "div" : "article"}
       className={styles.cardWrap}
       style={{ "--card-rotate": rotate } as CSSProperties}
     >
@@ -77,7 +81,7 @@ export default function ReviewCard({ testimonial, expanded, onToggle }: ReviewCa
                   </button>
                 )}
               </div>
-              <Text as="h2" variant="sectionSubtitle">
+              <Text as="p" variant="sectionSubtitle" className={styles.clientName}>
                 {testimonial.clientName}
               </Text>
             </Stack>

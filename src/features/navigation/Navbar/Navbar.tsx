@@ -191,7 +191,7 @@ export default function Navbar() {
           <Box className={styles.logoSlot}>
             <Link
               to="/"
-              aria-label="Voľné krídla – domov"
+              aria-label="Voľné krídla, domov"
               className={styles.logoLink}
               onClick={closeMenu}
             >
