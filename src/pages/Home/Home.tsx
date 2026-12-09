@@ -8,7 +8,7 @@ export default function Home() {
   useDocumentMeta({
     title: "Problémové správanie a výcvik papagájov | Voľné krídla",
     description:
-      "Papagáj hryzie, kričí alebo si trhá perie? Ing. Franka Benediková pomáha online riešiť problémové správanie papagájov – konzultácie, tréning aj voľné lietanie.",
+      "Papagáj hryzie, kričí alebo si trhá perie? Ing. Franka Benediková pomáha online riešiť problémové správanie papagájov: konzultácie, tréning aj voľné lietanie.",
     path: "/",
   });
 

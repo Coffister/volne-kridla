@@ -14,13 +14,13 @@ export default function Eshop() {
           title: product.name,
           description:
             product.description ||
-            `${product.name} — ${product.priceLabel || "pozri detail"} v katalógu Voľné krídla.`,
+            `${product.name}: ${product.priceLabel || "pozri detail"} v katalógu Voľné krídla.`,
           path: `/eshop/produkt/${product.id}`,
           image: product.image || undefined,
         }
       : {
           title: "Produkty",
-          description: "Produkty pre teba a tvojho papagája — ozvi sa nám cez formulár „Mám záujem“.",
+          description: "Produkty pre teba a tvojho papagája. Ozvi sa nám cez formulár „Mám záujem“.",
           path: "/eshop",
         },
   );
