@@ -6,9 +6,9 @@ import { useDocumentMeta } from "@/lib/useDocumentMeta";
 
 export default function Home() {
   useDocumentMeta({
-    title: "Voľné krídla — výcvik voľného lietania papagájov",
+    title: "Problémové správanie a výcvik papagájov | Voľné krídla",
     description:
-      "Voľné krídla — bezpečný výcvik voľného lietania papagájov, konzultácie a kurzy s Frankou. Naučte svojho papagája lietať vonku a vrátiť sa späť k vám.",
+      "Papagáj hryzie, kričí alebo si trhá perie? Ing. Franka Benediková pomáha online riešiť problémové správanie papagájov: konzultácie, tréning aj voľné lietanie.",
     path: "/",
   });
 

@@ -182,7 +182,7 @@ export default function AboutVK() {
           >
             <div ref={contentRef} className={styles.contentGrid}>
               <Squircle radius={18} className={styles.mediaCard}>
-                <Text as="h3" variant="sectionTitle" className={styles.mediaTitle}>
+                <Text as="p" variant="sectionTitle" className={styles.mediaTitle}>
                   {currentTab.imageTitle}
                 </Text>
 
@@ -223,7 +223,7 @@ export default function AboutVK() {
                       />
 
                       <Box className={styles.benefitTextWrap}>
-                        <Text as="h4" className={styles.benefitTitle}>
+                        <Text as="h3" className={styles.benefitTitle}>
                           {benefit.title}
                         </Text>
                         <Text as="p" variant="caption" className={styles.benefitText}>

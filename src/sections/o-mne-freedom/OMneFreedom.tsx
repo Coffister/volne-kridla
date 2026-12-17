@@ -13,6 +13,8 @@ export default function OMneFreedom() {
             <Image
               src={freedomPhoto}
               alt="Franka s papagájom a dieťaťom v prírode"
+              width={1280}
+              height={1512}
               className={styles.mediaImage}
               data-reveal="media"
             />

@@ -277,6 +277,7 @@ export default function Testimonials() {
             testimonial={testimonial}
             expanded={expandedIndex === index}
             onToggle={() => setExpandedIndex((cur) => (cur === index ? null : index))}
+            copy={index >= testimonials.length}
           />
         ))}
       </div>
