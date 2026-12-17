@@ -1,4 +1,4 @@
-import type { CSSProperties, ReactNode } from "react";
+import type { CSSProperties, ElementType, ReactNode } from "react";
 import { forwardRef } from "react";
 
 import styles from "./Section.module.css";
@@ -10,6 +10,7 @@ interface SectionProps {
     style?: CSSProperties;
 
     id?: string;
+    as?: ElementType;
 }
 
 const Section = forwardRef<HTMLElement, SectionProps>(function Section({
@@ -17,16 +18,17 @@ const Section = forwardRef<HTMLElement, SectionProps>(function Section({
     className,
     style,
     id,
+    as: Component = "section",
 }, ref) {
     return (
-        <section
+        <Component
             ref={ref}
             id={id}
             className={`${styles.section} ${className ?? ""}`}
             style={style}
         >
             {children}
-        </section>
+        </Component>
     );
 });
 

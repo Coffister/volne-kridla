@@ -4,9 +4,9 @@ import { useDocumentMeta } from "@/lib/useDocumentMeta";
 
 export default function OMne() {
   useDocumentMeta({
-    title: "O mne — Franka",
+    title: "Ing. Franka Benediková | trénerka papagájov",
     description:
-      "Spoznaj Franku, lektorku výcviku voľného lietania papagájov — jej príbeh, prístup a to, prečo verí slobode pre operencov.",
+      "Ing. Franka Benediková žije s papagájmi viac než 20 rokov. Pomáha majiteľom riešiť problémové správanie papagájov, vedie tréning aj výcvik voľného lietania.",
     path: "/o-mne",
   });
 

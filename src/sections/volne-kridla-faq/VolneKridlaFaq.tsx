@@ -47,7 +47,7 @@ function FaqGroup({ id, badge, items }: FaqGroupProps) {
   return (
     <div id={id} className={styles.group}>
       <Stack className={styles.heading} gap="xs" align="center">
-        <Badge>{badge}</Badge>
+        <Badge as="h2">{badge}</Badge>
       </Stack>
 
       {/* rows of two; flex-wrap + centring puts an odd last question in the

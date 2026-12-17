@@ -9,7 +9,7 @@ export default function VolneKridla() {
   useDocumentMeta({
     title: "Kurz a tréning voľného lietania papagájov",
     description:
-      "Postupný tréning voľného lietania pre papagáje — bezpečnostné zásady, recall a príprava na prvý voľný let.",
+      "Kurz voľného lietania papagájov: privolanie (recall), target tréning, bezpečnostné zásady a postupná príprava na prvý voľný let. Vedie Ing. Franka Benediková.",
     path: "/volne-kridla",
   });
 

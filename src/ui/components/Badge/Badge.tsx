@@ -1,4 +1,4 @@
-import type { CSSProperties, ReactNode } from "react";
+import type { CSSProperties, ElementType, ReactNode } from "react";
 import { useTilt } from "@/lib/useTilt";
 
 import Squircle from "@/ui/primitives/Squircle";
@@ -8,12 +8,15 @@ import styles from "./Badge.module.css";
 
 interface BadgeProps {
     children: ReactNode;
+    /** render the label as a heading (e.g. "h2") when it titles a section */
+    as?: ElementType;
     /** "sm" = smaller pill + text, for use inside cards. */
     size?: "md" | "sm";
 }
 
 export default function Badge({
     children,
+    as = "span",
     size = "md",
 }: BadgeProps) {
     const rotate = useTilt();
@@ -29,9 +32,10 @@ export default function Badge({
             <div>
 
                 <Text
-                    as="span"
+                    as={as}
                     variant={size === "sm" ? "caption" : "sectionSubtitle"}
                     weight={size === "sm" ? "bold" : "extrabold"}
+                    style={as === "span" ? undefined : { margin: 0 }}
                 >
                     {children}
                 </Text>

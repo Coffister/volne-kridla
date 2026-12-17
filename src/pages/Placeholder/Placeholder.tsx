@@ -17,7 +17,7 @@ export default function Placeholder({ title }: PlaceholderProps) {
 
   useDocumentMeta({
     title,
-    description: `${title} — táto stránka sa pripravuje.`,
+    description: `${title}: táto stránka sa pripravuje.`,
     path: location.pathname,
     noindex: true,
   });

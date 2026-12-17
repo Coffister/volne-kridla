@@ -4,7 +4,7 @@ import styles from "./Footer.module.css";
 
 export default function Footer() {
   return (
-    <Section className={styles.footer}>
+    <Section as="footer" className={styles.footer}>
       <Box w="100%">
         <Stack
           direction="row"
