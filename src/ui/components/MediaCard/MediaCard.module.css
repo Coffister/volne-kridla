@@ -6,8 +6,7 @@
 }
 
 /* Fixed-height strip above the card. The small Badge (margin-top -14px) sticks
-   out above it and hangs ~10px over the card's top border, so nothing shifts
-   when the channel name arrives late. */
+   out above it and hangs ~10px over the card's top border. */
 .badge {
   position: relative;
   z-index: 2;

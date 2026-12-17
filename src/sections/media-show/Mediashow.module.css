@@ -57,9 +57,11 @@
 
 @media (max-width: 768px) {
     .card {
-        /* VideoTrack reads this to bleed its slider through the card padding */
+        /* MediaTrack reads this to bleed its slider through the card padding */
         --card-pad-x: var(--spacing-md);
-        padding: var(--spacing-xl) var(--card-pad-x) var(--spacing-lg);
+        /* extra top room: the centred title sits right under the badge
+           that hangs over the card's top edge */
+        padding: calc(var(--spacing-xl) + 40px) var(--card-pad-x) var(--spacing-lg);
         gap: var(--spacing-lg);
     }
 

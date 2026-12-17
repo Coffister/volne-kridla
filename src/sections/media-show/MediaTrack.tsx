@@ -1,17 +1,21 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { CaretRight } from "@phosphor-icons/react";
+import { CaretLeft, CaretRight } from "@phosphor-icons/react";
 
-import YouTubeCard, { videoList } from "@/ui/components/YouTubeCard";
+import MediaCard from "@/ui/components/MediaCard";
 
-import styles from "./VideoTrack.module.css";
+import { media } from "./media";
+import styles from "./MediaTrack.module.css";
 
-// Desktop/tablet: a centred grid. Mobile (<= 768px): a native scroll-snap
-// slider with a peek of the next card, an arrow and pagination dots.
-// The slider is plain CSS scrolling, so touch scrolling is never intercepted.
-export default function VideoTrack() {
+// A native scroll-snap slider at every width: on desktop two cards fit side by
+// side, on mobile one with a peek of the next. Arrows and dots appear only
+// once the cards overflow, so with two items desktop looks like a plain row.
+// Plain CSS scrolling, so touch scrolling is never intercepted.
+export default function MediaTrack() {
     const trackRef = useRef<HTMLDivElement>(null);
     const [active, setActive] = useState(0);
-    const count = videoList.length;
+    // scroll positions a card can snap to: on desktop two cards share the
+    // view, so the last one never leads and gets no dot of its own
+    const [stops, setStops] = useState(0);
 
     useEffect(() => {
         const el = trackRef.current;
@@ -24,13 +28,20 @@ export default function VideoTrack() {
             const items = Array.from(el.children) as HTMLElement[];
             if (items.length === 0) return;
 
-            // at the very end the last card can't reach the snap position
-            if (el.scrollLeft + el.clientWidth >= el.scrollWidth - 2) {
-                setActive(items.length - 1);
+            const origin = items[0].offsetLeft;
+            const maxScroll = el.scrollWidth - el.clientWidth;
+            const reachable =
+                maxScroll > 2
+                    ? items.filter((item) => item.offsetLeft - origin < maxScroll - 2).length + 1
+                    : 0;
+            setStops(reachable);
+
+            // at the very end the last cards can't reach their snap position
+            if (el.scrollLeft >= maxScroll - 2) {
+                setActive(reachable - 1);
                 return;
             }
 
-            const origin = items[0].offsetLeft;
             let nearest = 0;
             let best = Infinity;
             items.forEach((item, i) => {
@@ -43,14 +54,17 @@ export default function VideoTrack() {
             setActive(nearest);
         };
 
-        const onScroll = () => {
+        const schedule = () => {
             if (!raf) raf = requestAnimationFrame(update);
         };
 
         update();
-        el.addEventListener("scroll", onScroll, { passive: true });
+        el.addEventListener("scroll", schedule, { passive: true });
+        const ro = new ResizeObserver(schedule);
+        ro.observe(el);
         return () => {
-            el.removeEventListener("scroll", onScroll);
+            el.removeEventListener("scroll", schedule);
+            ro.disconnect();
             if (raf) cancelAnimationFrame(raf);
         };
     }, []);
@@ -71,18 +85,29 @@ export default function VideoTrack() {
     return (
         <div className={styles.root}>
             <div ref={trackRef} className={styles.track}>
-                {videoList.map((video) => (
-                    <YouTubeCard key={video.url} {...video} />
+                {media.map((item) => (
+                    <MediaCard key={item.url} {...item} />
                 ))}
             </div>
 
-            {count > 1 && (
+            {stops > 1 && (
                 <>
-                    {active < count - 1 && (
+                    {active > 0 && (
                         <button
                             type="button"
-                            className={styles.arrow}
-                            aria-label="Ďalšie video"
+                            className={`${styles.arrow} ${styles.prev}`}
+                            aria-label="Predchádzajúci"
+                            onClick={() => goTo(active - 1)}
+                        >
+                            <CaretLeft size={18} weight="bold" aria-hidden="true" />
+                        </button>
+                    )}
+
+                    {active < stops - 1 && (
+                        <button
+                            type="button"
+                            className={`${styles.arrow} ${styles.next}`}
+                            aria-label="Ďalší"
                             onClick={() => goTo(active + 1)}
                         >
                             <CaretRight size={18} weight="bold" aria-hidden="true" />
@@ -90,12 +115,12 @@ export default function VideoTrack() {
                     )}
 
                     <div className={styles.dots}>
-                        {videoList.map((video, i) => (
+                        {media.slice(0, stops).map((item, i) => (
                             <button
-                                key={video.url}
+                                key={item.url}
                                 type="button"
                                 className={styles.dot}
-                                aria-label={`Video ${i + 1} z ${count}`}
+                                aria-label={`${i + 1}. z ${stops}`}
                                 aria-current={i === active}
                                 onClick={() => goTo(i)}
                             />

@@ -1,7 +1,7 @@
 import { Container, Text, Section, Squircle, Stack } from "@/ui/primitives";
 import Badge from "@/ui/components/Badge";
 
-import VideoTrack from "./VideoTrack";
+import MediaTrack from "./MediaTrack";
 
 import styles from "./Mediashow.module.css";
 
@@ -31,7 +31,7 @@ export default function Mediashow() {
                         </Text>
                     </Stack>
 
-                    <VideoTrack />
+                    <MediaTrack />
                 </Squircle>
             </Container>
         </Section>
