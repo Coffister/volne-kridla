@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { CaretLeft, CaretRight } from "@phosphor-icons/react";
 
 import MediaCard from "@/ui/components/MediaCard";
 
@@ -99,7 +98,7 @@ export default function MediaTrack() {
                             aria-label="Predchádzajúci"
                             onClick={() => goTo(active - 1)}
                         >
-                            <CaretLeft size={18} weight="bold" aria-hidden="true" />
+                            <Chevron />
                         </button>
                     )}
 
@@ -110,7 +109,7 @@ export default function MediaTrack() {
                             aria-label="Ďalší"
                             onClick={() => goTo(active + 1)}
                         >
-                            <CaretRight size={18} weight="bold" aria-hidden="true" />
+                            <Chevron />
                         </button>
                     )}
 
@@ -129,5 +128,15 @@ export default function MediaTrack() {
                 </>
             )}
         </div>
+    );
+}
+
+// Chunky outlined chevron (points left; the next arrow is mirrored in CSS).
+function Chevron() {
+    return (
+        <svg viewBox="0 0 30 46" width="30" height="46" aria-hidden="true">
+            <polyline points="22,7 8,23 22,39" stroke="var(--color-border-primary)" strokeWidth="14" />
+            <polyline points="22,7 8,23 22,39" stroke="var(--color-surface-primary)" strokeWidth="6" />
+        </svg>
     );
 }
