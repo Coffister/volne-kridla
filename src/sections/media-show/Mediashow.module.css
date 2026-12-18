@@ -59,7 +59,7 @@
     .card {
         /* MediaTrack reads this to bleed its slider through the card padding */
         --card-pad-x: var(--spacing-md);
-        padding: 30px var(--card-pad-x) var(--spacing-lg);
+        padding: 44px var(--card-pad-x) var(--spacing-lg);
         gap: 0;
 
         /* the squircle path is a plain rounded rect: swap the clip for the

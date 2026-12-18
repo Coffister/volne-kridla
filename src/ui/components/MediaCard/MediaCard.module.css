@@ -96,3 +96,9 @@
      Č Š Ľ etc. — pad the box instead */
   padding-block: 0.15em;
 }
+
+@media (max-width: 768px) {
+  .body {
+    padding-inline: 24px 16px;
+  }
+}
