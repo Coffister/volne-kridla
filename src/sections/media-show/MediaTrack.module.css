@@ -67,23 +67,34 @@
     }
 }
 
-/* ---------- mobile: one card + a peek of the next ---------- */
+/* ---------- mobile: one card + the next peeking past the card edge ---------- */
 @media (max-width: 768px) {
+    .root {
+        container-type: inline-size;
+    }
+
     .track {
-        gap: var(--spacing-sm);
+        gap: var(--card-pad-x, var(--spacing-md));
 
-        /* bleed through the section card's side padding (--card-pad-x is set
-           on the card in Mediashow.module.css) so the next card peeks in and
-           the first one still lines up with the heading */
-        margin-inline: calc(-1 * var(--card-pad-x, 0px));
-        padding-inline: var(--card-pad-x, 0px);
+        /* left: bleed through the card padding only so the tilt isn't clipped;
+           right: bleed to the viewport edge (section is centred on mobile).
+           Equal right padding lets the last card snap to the same spot. */
+        margin-inline: calc(-1 * var(--card-pad-x, 0px)) calc(50% - 50vw);
+        padding-inline: var(--card-pad-x, 0px) calc(50vw - 50%);
         scroll-padding-inline: var(--card-pad-x, 0px);
-        padding-bottom: var(--spacing-xs);
+        padding-bottom: var(--spacing-sm);
     }
 
+    /* one card exactly as wide as the heading column */
     .track > a {
-        flex: 0 0 min(calc(100% - 28px), 380px);
+        flex: 0 0 100cqw;
+        rotate: 1.5deg;
     }
+
+    .track > a:nth-child(even) {
+        rotate: -1.5deg;
+    }
+
 }
 
 /* ---------- controls (rendered only when the cards overflow) ---------- */
@@ -146,8 +157,8 @@
 }
 
 @media (max-width: 768px) {
-    /* the mobile design swipes back, it only has the forward arrow */
-    .prev {
+    /* the mobile design is swipe + dots only */
+    .arrow {
         display: none;
     }
 }

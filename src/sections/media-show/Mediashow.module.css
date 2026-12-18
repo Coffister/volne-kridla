@@ -59,10 +59,18 @@
     .card {
         /* MediaTrack reads this to bleed its slider through the card padding */
         --card-pad-x: var(--spacing-md);
-        /* extra top room: the centred title sits right under the badge
-           that hangs over the card's top edge */
-        padding: calc(var(--spacing-xl) + 40px) var(--card-pad-x) var(--spacing-lg);
-        gap: var(--spacing-lg);
+        padding: 30px var(--card-pad-x) var(--spacing-lg);
+        gap: 0;
+
+        /* the squircle path is a plain rounded rect: swap the clip for the
+           same radius so the slider can peek past the card's right edge */
+        clip-path: none !important;
+        border-radius: 48px;
+    }
+
+    /* Badge hangs 60px into what follows; the design overlaps only ~20px */
+    .badgeRow > * {
+        margin-bottom: -20px !important;
     }
 
     /* a full-width flex-basis puts title and paragraph on their own lines */
@@ -77,5 +85,7 @@
         color: var(--color-accent-secondary);
         -webkit-text-fill-color: var(--color-accent-secondary);
         -webkit-text-stroke: 0;
+        font-size: 1.85rem !important;
+        line-height: 0.95 !important;
     }
 }
