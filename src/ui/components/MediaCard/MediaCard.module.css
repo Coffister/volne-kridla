@@ -1,0 +1,104 @@
+.link {
+  display: block;
+  min-width: 0; /* grid item: let the nowrap title shrink instead of widening the column */
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Fixed-height strip above the card. The small Badge (margin-top -14px) sticks
+   out above it and hangs ~10px over the card's top border. */
+.badge {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  height: 14px;
+  padding-left: var(--spacing-md);
+}
+
+.card {
+  min-width: 0;
+  background: var(--color-surface-primary);
+  color: var(--color-text-primary);
+  transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.link:hover .card {
+  transform: translateY(-4px);
+}
+
+.link:focus-visible {
+  outline: 3px solid var(--color-accent-primary);
+  outline-offset: 6px;
+}
+
+/* thin frame so the picture gets most of the card */
+.media {
+  padding: 8px 8px 0;
+}
+
+.thumb {
+  position: relative;
+}
+
+/* pin the box to 16:9 so object-fit: cover crops any black bars off the frame */
+.thumb img {
+  height: auto;
+  aspect-ratio: 16 / 9;
+}
+
+.play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: var(--color-accent-primary);
+  color: var(--color-text-inverse);
+  border: 5px solid var(--color-border-primary);
+}
+
+.duration {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+}
+
+.durationText {
+  /* Text applies its variant size inline, hence !important */
+  font-size: 12px !important;
+}
+
+.durationPill {
+  padding: 2px 10px;
+  background: var(--color-accent-primary);
+  color: var(--color-text-inverse);
+}
+
+.body {
+  min-width: 0;
+  padding: 10px 16px 14px;
+}
+
+.title {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  /* Text applies its variant size inline, hence !important */
+  font-size: clamp(16px, 1.3vw, 19px) !important;
+  /* line-height is 1.1, so overflow: hidden would shave the carons on
+     Č Š Ľ etc. — pad the box instead */
+  padding-block: 0.15em;
+}
+
+@media (max-width: 768px) {
+  .body {
+    padding-inline: 24px 16px;
+  }
+}

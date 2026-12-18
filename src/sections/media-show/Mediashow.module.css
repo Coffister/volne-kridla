@@ -1,0 +1,91 @@
+.section {
+    /* the Section primitive forces min-height: 100dvh + center alignment,
+       which leaves large empty gaps around short content — collapse it so
+       the section is exactly as tall as the card + heading */
+    min-height: auto;
+    height: fit-content;
+    padding-block: var(--spacing-2xl);
+}
+
+.badgeRow {
+    display: flex;
+    justify-content: center;
+    position: relative;
+    z-index: 2;
+}
+
+.card {
+    /* the design's card is narrow: on wide screens a full-width card pushes
+       the title and paragraph to opposite edges */
+    max-width: 1040px;
+    margin-inline: auto;
+
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-2xl);
+
+    background: var(--color-surface-primary);
+    padding: var(--spacing-3xl);
+}
+
+.cardHeader {
+    min-width: 0;
+}
+
+/* Text applies its variant size inline, so overriding it needs !important
+   (same trick as Fotogaleria.module.css) */
+.title {
+    flex: 0 1 520px;
+    font-size: clamp(1.5rem, 2.8vw, 2.25rem) !important;
+    color: var(--color-text-inverse);
+    -webkit-text-fill-color: var(--color-text-inverse);
+    -webkit-text-stroke: clamp(4px, 0.8vw, 6px) var(--color-accent-secondary);
+    paint-order: stroke fill;
+}
+
+.lead {
+    flex: 0 1 320px;
+    text-align: right;
+}
+
+/* ---------- responsive ---------- */
+@media (max-width: 1080px) {
+    .card {
+        padding: var(--spacing-xl);
+    }
+}
+
+@media (max-width: 768px) {
+    .card {
+        /* MediaTrack reads this to bleed its slider through the card padding */
+        --card-pad-x: var(--spacing-md);
+        padding: 44px var(--card-pad-x) var(--spacing-lg);
+        gap: 0;
+
+        /* the squircle path is a plain rounded rect: swap the clip for the
+           same radius so the slider can peek past the card's right edge */
+        clip-path: none !important;
+        border-radius: 48px;
+    }
+
+    /* Badge hangs 60px into what follows; the design overlaps only ~20px */
+    .badgeRow > * {
+        margin-bottom: -20px !important;
+    }
+
+    /* a full-width flex-basis puts title and paragraph on their own lines */
+    .title,
+    .lead {
+        flex: 1 1 100%;
+        text-align: center;
+    }
+
+    /* mobile design: solid blue title, no outline */
+    .title {
+        color: var(--color-accent-secondary);
+        -webkit-text-fill-color: var(--color-accent-secondary);
+        -webkit-text-stroke: 0;
+        font-size: 1.85rem !important;
+        line-height: 0.95 !important;
+    }
+}

@@ -1,0 +1,184 @@
+.root {
+    position: relative;
+    min-width: 0;
+}
+
+/* ---------- slider, every width ---------- */
+.track {
+    position: relative; /* offsetParent for the slider maths */
+    display: flex;
+    /* `safe` keeps a short row centred but never pushes an overflowing first
+       card out of reach to the left */
+    justify-content: safe center;
+    gap: var(--spacing-3xl);
+
+    /* overflow-x makes the box clip vertically too: leave room for the badge
+       that sticks out above the cards, the tilt and the hover lift */
+    padding: 28px var(--spacing-md) var(--spacing-md);
+    margin-inline: calc(-1 * var(--spacing-md));
+    scroll-padding-inline: var(--spacing-md);
+
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+}
+
+.track::-webkit-scrollbar {
+    display: none;
+}
+
+.track > a {
+    /* two per row on desktop, the rest scroll */
+    flex: 0 0 min(calc((100% - var(--spacing-3xl)) / 2), 420px);
+    scroll-snap-align: start;
+}
+
+@media (max-width: 1080px) {
+    .track {
+        gap: var(--spacing-xl);
+    }
+
+    .track > a {
+        flex-basis: min(calc((100% - var(--spacing-xl)) / 2), 420px);
+    }
+}
+
+@media (min-width: 769px) {
+    /* the padding only keeps badges and tilt from being clipped — pull the
+       row back so it sits where the old static grid did */
+    .track {
+        margin-block: -28px calc(-1 * var(--spacing-md));
+    }
+
+    /* slight alternating tilt; straightens on hover */
+    .track > a {
+        rotate: -2deg;
+        transition: rotate 400ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .track > a:nth-child(even) {
+        rotate: 2deg;
+    }
+
+    .track > a:hover,
+    .track > a:focus-visible {
+        rotate: 0deg;
+    }
+}
+
+/* ---------- mobile: one card + the next peeking past the card edge ---------- */
+@media (max-width: 768px) {
+    .root {
+        container-type: inline-size;
+    }
+
+    .track {
+        gap: var(--card-pad-x, var(--spacing-md));
+
+        /* left: bleed through the card padding only so the tilt isn't clipped;
+           right: bleed to the viewport edge (section is centred on mobile).
+           Equal right padding lets the last card snap to the same spot. */
+        margin-inline: calc(-1 * var(--card-pad-x, 0px)) calc(50% - 50vw);
+        padding-inline: var(--card-pad-x, 0px) calc(50vw - 50%);
+        scroll-padding-inline: var(--card-pad-x, 0px);
+        padding-bottom: var(--spacing-sm);
+    }
+
+    /* one card exactly as wide as the heading column */
+    .track > a {
+        flex: 0 0 100cqw;
+        rotate: 1.5deg;
+    }
+
+    .track > a:nth-child(even) {
+        rotate: -1.5deg;
+    }
+
+}
+
+/* ---------- controls (rendered only when the cards overflow) ---------- */
+.arrow {
+    position: absolute;
+    top: calc(28px + 25%);
+    z-index: 3;
+    translate: 0 -50%;
+
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 54px;
+    padding: 0;
+
+    border: 0;
+    background: none;
+    cursor: pointer;
+    /* same hard drop shadow as the badges */
+    filter: drop-shadow(0 4px 0 var(--color-border-primary));
+}
+
+.arrow polyline {
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.next {
+    right: -6px;
+}
+
+.next svg {
+    scale: -1 1;
+}
+
+.prev {
+    left: -6px;
+}
+
+.dots {
+    display: flex;
+    justify-content: center;
+    gap: var(--spacing-xs);
+    margin-top: var(--spacing-sm);
+}
+
+/* 14px visible dot inside a 24px tap target */
+.dot {
+    position: relative;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+}
+
+.dot::after {
+    content: "";
+    position: absolute;
+    inset: 5px;
+    border: 3px solid var(--color-border-primary);
+    border-radius: 50%;
+    background: var(--color-surface-primary);
+    transition: background-color 200ms;
+}
+
+.dot[aria-current="true"]::after {
+    background: var(--color-accent-primary);
+}
+
+@media (max-width: 768px) {
+    /* centred on the cream card's side edges, level with the thumbnail
+       (track padding 28 + badge strip 14 + frame 8 + half the 16:9 picture) */
+    .arrow {
+        top: calc(50px + (100cqw - 16px) * 9 / 32);
+    }
+
+    .prev {
+        left: calc(-1 * var(--card-pad-x, 0px) - 20px);
+    }
+
+    .next {
+        right: calc(-1 * var(--card-pad-x, 0px) - 20px);
+    }
+}
